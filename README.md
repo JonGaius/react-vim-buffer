@@ -2,6 +2,8 @@
 
 **A real vim buffer for React.** Normal, insert and command modes, counts, `dd` `yy` `p` `u`, `:w` `:q` `:set` — not a skin over a textarea.
 
+![jvim, the Electron demo: a vim buffer in normal mode, Dracula theme](docs/jvim-dark.png)
+
 ```tsx
 import { VimBuffer } from 'react-vim-buffer'
 import 'react-vim-buffer/style.css'
@@ -47,6 +49,8 @@ Side effects (save, quit, theme, custom commands) come back as `effect` values f
 ## The demo: jvim, a tiny desktop vim
 
 [`examples/electron`](examples/electron) is a desktop editor built on the component: `:e` opens a file (dialog, or `:e path`), `:w` writes it to disk, `:q` closes the window. File access goes through four narrow IPC calls, with a sandboxed preload.
+
+![jvim after :set bg=light and a refused :q — "E37: No write since last change"](docs/jvim-light.png)
 
 ```bash
 pnpm install
