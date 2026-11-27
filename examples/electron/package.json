@@ -1,0 +1,29 @@
+{
+  "name": "react-vim-buffer-electron",
+  "private": true,
+  "version": "0.1.0",
+  "description": "jvim — a tiny desktop vim built with react-vim-buffer and Electron",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-vim-buffer": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "~37.10.3",
+    "sass": "^1.108.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-electron": "^1.2.0"
+  }
+}

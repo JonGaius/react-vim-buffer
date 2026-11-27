@@ -1,0 +1,54 @@
+{
+  "name": "react-vim-buffer",
+  "version": "0.1.0",
+  "description": "A real vim buffer for React — normal, insert and command modes, counts, dd/yy/p/u, :w :q :set — with a pure, testable engine.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jonathan Gaius Kambire",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JonGaius/react-vim-buffer.git",
+    "directory": "packages/react-vim-buffer"
+  },
+  "homepage": "https://github.com/JonGaius/react-vim-buffer#readme",
+  "keywords": [
+    "react",
+    "vim",
+    "editor",
+    "component",
+    "keyboard",
+    "terminal",
+    "dracula"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "sass": "^1.108.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

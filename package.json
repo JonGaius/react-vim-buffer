@@ -1,0 +1,11 @@
+{
+  "name": "react-vim-buffer-monorepo",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter react-vim-buffer-electron dev",
+    "build": "pnpm --filter react-vim-buffer build",
+    "build:app": "pnpm --filter react-vim-buffer-electron build",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

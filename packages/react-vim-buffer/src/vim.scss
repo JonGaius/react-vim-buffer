@@ -1,0 +1,143 @@
+// react-vim-buffer — default look: Dracula (dark) / Alucard (light)
+// Override any --rvb-* variable on .rvb to theme it.
+
+.rvb {
+  --rvb-bg: #282a36;
+  --rvb-bg-alt: #21222c;
+  --rvb-line: #44475a;
+  --rvb-fg: #f8f8f2;
+  --rvb-comment: #6272a4;
+  --rvb-cursor: #f8f8f2;
+  --rvb-normal: #bd93f9;
+  --rvb-insert: #50fa7b;
+  --rvb-command: #ffb86c;
+  --rvb-error: #ff5555;
+
+  &[data-theme='light'] {
+    --rvb-bg: #fffbeb;
+    --rvb-bg-alt: #f5f0dc;
+    --rvb-line: #cfcfde;
+    --rvb-fg: #1f1f1f;
+    --rvb-comment: #635d97;
+    --rvb-cursor: #1f1f1f;
+    --rvb-normal: #644ac9;
+    --rvb-insert: #14710a;
+    --rvb-command: #a34d14;
+    --rvb-error: #cb3a2a;
+  }
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 12rem;
+  background: var(--rvb-bg);
+  color: var(--rvb-fg);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--rvb-line);
+  }
+}
+
+.rvb-lines {
+  flex: 1;
+  overflow: auto;
+  padding: 0.4rem 0;
+}
+
+.rvb-line {
+  display: flex;
+  white-space: pre;
+
+  &[data-current] {
+    background: color-mix(in srgb, var(--rvb-line) 35%, transparent);
+    .rvb-nr {
+      color: var(--rvb-fg);
+    }
+  }
+}
+
+.rvb-nr {
+  flex: 0 0 auto;
+  min-width: 3.5ch;
+  padding: 0 1ch 0 0.5ch;
+  text-align: right;
+  color: var(--rvb-comment);
+  user-select: none;
+}
+
+.rvb-text {
+  flex: 1;
+  padding-right: 1ch;
+}
+
+.rvb-tildes {
+  min-height: 3rem;
+  padding-left: 0.5ch;
+  color: var(--rvb-comment);
+  &::before {
+    content: '~\A~\A~';
+    white-space: pre;
+  }
+}
+
+// block cursor in normal mode, thin bar in insert mode; only when focused
+.rvb-cursor {
+  .rvb:focus & {
+    background: var(--rvb-cursor);
+    color: var(--rvb-bg);
+  }
+  .rvb:focus[data-mode='insert'] .rvb-lines & {
+    background: none;
+    color: inherit;
+    box-shadow: inset 2px 0 0 var(--rvb-cursor);
+  }
+}
+
+.rvb-status {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  background: var(--rvb-bg-alt);
+  font-size: 12px;
+
+  > span {
+    padding: 0.15rem 1ch;
+  }
+}
+
+.rvb-mode {
+  font-weight: 700;
+  color: var(--rvb-bg);
+  background: var(--rvb-normal);
+  [data-mode='insert'] & {
+    background: var(--rvb-insert);
+  }
+  [data-mode='command'] & {
+    background: var(--rvb-command);
+  }
+}
+
+.rvb-file {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rvb-pos,
+.rvb-pct {
+  color: var(--rvb-comment);
+}
+
+.rvb-cmdline {
+  min-height: 1.55em;
+  padding: 0 0.5ch;
+  font-size: 13px;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

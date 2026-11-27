@@ -1,0 +1,36 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #21222c;
+
+  &[data-theme='light'] {
+    background: #f5f0dc;
+    .titlebar {
+      color: #635d97;
+    }
+  }
+}
+
+// draggable title bar (the window has no native one on macOS)
+.titlebar {
+  flex: 0 0 auto;
+  padding: 0.55rem 0;
+  text-align: center;
+  font: 12px 'JetBrains Mono', ui-monospace, monospace;
+  color: #6272a4;
+  -webkit-app-region: drag;
+  user-select: none;
+}
+
+.rvb {
+  flex: 1;
+  min-height: 0;
+}
